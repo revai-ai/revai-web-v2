@@ -1,0 +1,74 @@
+/* ============================================================
+   REVAI — Design tokens
+   Aesthetic: Ethereal Glass × Soft Structuralism. White canvas,
+   one locked violet accent, soft violet-tinted depth.
+   ============================================================ */
+
+:root {
+  /* --- Surfaces --- */
+  --bg:          #FCFBFE;
+  --bg-tint:     #F7F4FD;
+  --surface:     #F1ECFB;   /* bezel outer shell */
+  --surface-hi:  #FFFFFF;   /* bezel inner core */
+  --panel:       #FBFAFE;
+
+  /* --- Ink --- */
+  --ink:         #15111F;
+  --ink-2:       #2B2540;
+  --muted:       #6B6480;
+  --muted-2:     #9A93AD;
+
+  /* --- Hairlines --- */
+  --line:        rgba(21, 17, 31, 0.08);
+  --line-soft:   rgba(21, 17, 31, 0.05);
+  --line-strong: rgba(21, 17, 31, 0.12);
+
+  /* --- Violet scale (locked accent) --- */
+  --violet-50:  #F6F1FF;
+  --violet-100: #ECE3FF;
+  --violet-200: #D9C7FF;
+  --violet-300: #BD9EFF;
+  --violet-400: #9C6BFF;
+  --violet-500: #7C3AED;
+  --violet-600: #6D28D9;
+  --violet-700: #5B21B6;
+  --violet-800: #4C1D95;
+
+  --accent:      var(--violet-500);
+  --accent-deep: var(--violet-700);
+  --accent-soft: rgba(124, 58, 237, 0.10);
+  --accent-line: rgba(124, 58, 237, 0.22);
+
+  --grad-violet:  linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  --grad-violet-2: linear-gradient(135deg, #A78BFA 0%, #7C3AED 60%, #5B21B6 100%);
+
+  /* --- Shadows (soft, violet-tinted; never harsh gray) --- */
+  --shadow-sm:   0 1px 2px rgba(28, 20, 55, 0.04), 0 6px 18px rgba(28, 20, 55, 0.05);
+  --shadow-md:   0 2px 10px rgba(28, 20, 55, 0.06), 0 18px 44px rgba(28, 20, 55, 0.08);
+  --shadow-lg:   0 4px 16px rgba(28, 20, 55, 0.07), 0 34px 70px rgba(28, 20, 55, 0.12);
+  --shadow-glow: 0 12px 34px rgba(124, 58, 237, 0.30);
+  --inset-hi:    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  /* --- Radii --- */
+  --r-pill: 9999px;
+  --r-xl:   28px;
+  --r-lg:   22px;
+  --r-md:   16px;
+  --r-sm:   11px;
+
+  /* --- Motion --- */
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:  cubic-bezier(0.32, 0.72, 0, 1);
+  --spring:    cubic-bezier(0.34, 1.4, 0.5, 1);
+
+  /* --- Type --- */
+  --font-display: 'Clash Display', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans:    'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* --- Layout --- */
+  --maxw:      1200px;
+  --maxw-wide: 1380px;
+  --gutter:    clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5.5rem, 9vw, 9rem);
+  --nav-h:     76px;
+}
