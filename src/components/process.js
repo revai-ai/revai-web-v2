@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function steps() {
@@ -45,7 +46,7 @@ export function renderProcess() {
             <span class="eyebrow" data-i18n="process.eyebrow">${get('process.eyebrow')}</span>
             <h2 class="display-lg" data-i18n="process.heading">${get('process.heading')}</h2>
           </div>
-          <a class="btn btn-primary process-cta" href="#book-consultation">
+          <a class="btn btn-primary process-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">
             ${L('process.cta')}<span class="nest">${icons.arrowUR}</span>
           </a>
         </aside>

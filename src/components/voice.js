@@ -62,7 +62,7 @@ export function renderVoice() {
     <div class="container-wide">
       ${sectionHead('voice.cases.eyebrow', 'voice.cases.heading', true)}
       ${useCaseGrid('voice.cases.items', { cols: 3 })}
-      ${ctaBox('voice.cases.boxHeading', 'voice.cases.boxBody', 'voice.cases.boxCta', '#book-consultation')}
+      ${ctaBox('voice.cases.boxHeading', 'voice.cases.boxBody', 'voice.cases.boxCta')}
     </div>
   </section>`;
 }

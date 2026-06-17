@@ -31,8 +31,8 @@ export function renderFooter() {
   const servicesHrefs = [ROUTES.voice, ROUTES.automation, ROUTES.webDev, ROUTES.aiapp];
   // footer.company: References · Pricing · Blog · Contact
   const companyHrefs = [ROUTES.references, ROUTES.pricing, ROUTES.blog, ROUTES.contact];
-  // footer.legal: GDPR · Security (both on the GDPR page)
-  const legalHrefs = [ROUTES.gdpr, ROUTES.gdpr];
+  // footer.legal: single combined "GDPR a bezpečnost" page
+  const legalHrefs = [ROUTES.gdpr];
 
   const socials = contactInfo.socials
     .map(

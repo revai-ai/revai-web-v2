@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function stats() {
@@ -28,7 +29,7 @@ export function renderHero() {
         <p class="hero-sub lede" data-i18n="hero.sub">${get('hero.sub')}</p>
 
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#book-consultation">
+          <a class="btn btn-primary" href="${BOOKING_URL}" target="_blank" rel="noopener">
             ${L('hero.cta1')}<span class="nest">${icons.arrowUR}</span>
           </a>
           <a class="btn btn-ghost" href="#services">

@@ -1,4 +1,5 @@
 import { get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function panels() {
@@ -12,7 +13,7 @@ function panels() {
         ${s.body ? `<p class="sp-body" data-i18n="story.scenes.${i}.body">${s.body}</p>` : ''}
         ${
           s.cta
-            ? `<a class="btn btn-primary btn-sm sp-cta" href="#book-consultation">
+            ? `<a class="btn btn-primary btn-sm sp-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">
                  <span data-i18n="story.scenes.${i}.cta">${s.cta}</span><span class="nest">${icons.arrowUR}</span>
                </a>`
             : ''

@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function items() {
@@ -32,7 +33,7 @@ export function renderFaq() {
           </div>
           <div class="faq-bottom">
             <span class="fb-text" data-i18n="faq.bottom">${get('faq.bottom')}</span>
-            <a class="btn btn-ghost btn-sm" href="#book-consultation">
+            <a class="btn btn-ghost btn-sm" href="${BOOKING_URL}" target="_blank" rel="noopener">
               ${L('faq.cta')}<span style="display:grid;place-items:center;width:16px;height:16px;color:var(--accent-deep)">${icons.arrowR}</span>
             </a>
           </div>

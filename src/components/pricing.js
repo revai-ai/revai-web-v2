@@ -1,10 +1,11 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 const accentCta = (key = 'pricing.ctaLabel') =>
-  `<a class="btn btn-accent tier-cta" href="#book-consultation">${L(key)}<span class="nest">${icons.arrowUR}</span></a>`;
+  `<a class="btn btn-accent tier-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">${L(key)}<span class="nest">${icons.arrowUR}</span></a>`;
 const ghostCta = (key = 'pricing.ctaLabel') =>
-  `<a class="btn btn-ghost tier-cta" href="#book-consultation">${L(key)}<span style="display:grid;place-items:center;width:18px;height:18px;color:var(--accent-deep)">${icons.arrowR}</span></a>`;
+  `<a class="btn btn-ghost tier-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">${L(key)}<span style="display:grid;place-items:center;width:18px;height:18px;color:var(--accent-deep)">${icons.arrowR}</span></a>`;
 
 function featureList(ns, arr) {
   return `<ul class="tier-features">${arr
@@ -117,8 +118,10 @@ function aiappSection() {
     .map((t, i) => {
       const ns = `pricing.aiapp.types.${i}`;
       const featured = i === 1;
+      const badge = featured ? `<span class="tier-badge" data-i18n="pricing.aiapp.badge">${get('pricing.aiapp.badge')}</span>` : '';
       return `
       <article class="price-card price-card-soft tier-card ${featured ? 'featured' : ''} reveal d${(i % 3) + 1}">
+        ${badge}
         <h3 class="price-name" data-i18n="${ns}.name">${t.name}</h3>
         <span class="price-subtitle" data-i18n="${ns}.subtitle">${t.subtitle}</span>
         <p class="price-desc" data-i18n="${ns}.desc">${t.desc}</p>

@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function teamCards() {
@@ -12,7 +13,7 @@ function teamCards() {
             <span class="team-role" data-i18n="contact.team.${i}.role">${m.role}</span>
             <div class="team-contact">
               <a href="tel:${m.phoneHref}">${icons.phone}<span data-i18n="contact.team.${i}.phone">${m.phone}</span></a>
-              <a href="mailto:${m.email}">${icons.mail}<span>${m.email}</span></a>
+              <a class="team-email" href="mailto:${m.email}">${icons.mail}<span>${m.email}</span></a>
             </div>
           </div>
         </div>
@@ -131,7 +132,7 @@ export function renderContact() {
           <div class="quick-box reveal">
             <h3 class="quick-heading" data-i18n="contact.quickHeading">${get('contact.quickHeading')}</h3>
             <p class="quick-body" data-i18n="contact.quickBody">${get('contact.quickBody')}</p>
-            <a class="btn btn-on-dark btn-primary" href="#book-consultation">
+            <a class="btn btn-on-dark btn-primary" href="${BOOKING_URL}" target="_blank" rel="noopener">
               ${L('contact.quickCta')}<span class="nest">${icons.arrowUR}</span>
             </a>
           </div>

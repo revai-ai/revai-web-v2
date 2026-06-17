@@ -1,6 +1,6 @@
 import { L, get, getLang, setLang, onLangChange } from '../i18n/i18n.js';
 import { icons, serviceIcons } from './icons.js';
-import { ROUTES, currentRoute } from '../routes.js';
+import { ROUTES, BOOKING_URL, currentRoute } from '../routes.js';
 
 const brandMark = `
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -73,7 +73,7 @@ export function renderNavbar() {
           <button type="button" data-lang="cs" class="${lang === 'cs' ? 'active' : ''}">CZ</button>
           <button type="button" data-lang="en" class="${lang === 'en' ? 'active' : ''}">EN</button>
         </div>
-        <a class="btn btn-primary btn-sm nav-cta-desktop" href="#book-consultation">
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="${BOOKING_URL}" target="_blank" rel="noopener">
           ${L('nav.cta')}<span class="nest">${icons.arrowUR}</span>
         </a>
         <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false">
@@ -99,7 +99,7 @@ export function renderNavbar() {
         <button type="button" data-lang="cs" class="${lang === 'cs' ? 'active' : ''}">CZ</button>
         <button type="button" data-lang="en" class="${lang === 'en' ? 'active' : ''}">EN</button>
       </div>
-      <a class="btn btn-primary btn-sm" href="#book-consultation" data-close-mm>
+      <a class="btn btn-primary btn-sm" href="${BOOKING_URL}" target="_blank" rel="noopener" data-close-mm>
         ${L('nav.cta')}<span class="nest">${icons.arrowUR}</span>
       </a>
     </div>
