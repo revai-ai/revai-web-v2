@@ -22,9 +22,9 @@ function cards() {
           </div>
           <h3 class="proj-title" data-i18n="projects.items.${i}.title">${p.title}</h3>
           <p class="proj-desc" data-i18n="projects.items.${i}.desc">${p.desc}</p>
-          <a class="link-arrow proj-link" href="#book-consultation">
+          <button class="link-arrow proj-link" type="button" data-proj-open="${i}">
             ${L('projects.linkText')}${icons.arrowUR}
-          </a>
+          </button>
         </div>
       </article>`)
     .join('');
@@ -50,19 +50,84 @@ export function renderProjects() {
         </button>
       </div>
     </div>
-  </section>`;
+  </section>
+
+  <div class="detail-modal" id="proj-modal" hidden>
+    <div class="detail-backdrop" data-detail-close></div>
+    <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+      <button class="detail-close" type="button" data-detail-close aria-label="${get('projects.detail.close')}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="detail-body" id="proj-modal-body"></div>
+    </div>
+  </div>`;
+}
+
+function modalContent(p) {
+  const d = get('projects.detail');
+  const points = (p.solutionPoints || [])
+    .map((s) => `<li><span class="tick">${icons.check}</span><span>${s}</span></li>`)
+    .join('');
+  const outcomes = (p.outcomes || [])
+    .map((o) => `<span class="detail-chip"><span class="tick">${icons.check}</span><span>${o}</span></span>`)
+    .join('');
+  return `
+    <span class="detail-tag">${p.tag}</span>
+    <h2 class="detail-title" id="proj-modal-title">${p.title}</h2>
+    <div class="detail-block detail-problem">
+      <span class="detail-label detail-label-problem">${d.problemLabel}</span>
+      <p>${p.problem || p.desc}</p>
+    </div>
+    <div class="detail-block detail-solution">
+      <span class="detail-label detail-label-solution">${d.solutionLabel}</span>
+      <p>${p.solutionIntro || ''}</p>
+      ${points ? `<ul class="detail-list">${points}</ul>` : ''}
+    </div>
+    <div class="detail-block detail-result">
+      <span class="detail-label detail-label-result">${d.resultLabel}</span>
+      <p>${p.result || ''}</p>
+    </div>
+    ${outcomes ? `<div class="detail-outcomes"><span class="detail-label">${d.outcomesLabel}</span><div class="detail-chips">${outcomes}</div></div>` : ''}`;
 }
 
 export function initProjects() {
+  // Load-more reveal
   const btn = document.querySelector('[data-projects-more]');
-  if (!btn) return;
-  const hidden = document.querySelectorAll('.proj-card.is-hidden');
-  if (!hidden.length) {
-    btn.style.display = 'none';
-    return;
+  if (btn) {
+    const hidden = document.querySelectorAll('.proj-card.is-hidden');
+    if (!hidden.length) {
+      btn.style.display = 'none';
+    } else {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proj-card.is-hidden').forEach((c) => c.classList.remove('is-hidden'));
+        btn.style.display = 'none';
+      });
+    }
   }
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.proj-card.is-hidden').forEach((c) => c.classList.remove('is-hidden'));
-    btn.style.display = 'none';
+
+  // Detail modal
+  const modal = document.getElementById('proj-modal');
+  const body = document.getElementById('proj-modal-body');
+  if (!modal || !body) return;
+
+  const open = (i) => {
+    const p = get('projects.items')[i];
+    if (!p) return;
+    body.innerHTML = modalContent(p);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.detail-close')?.focus();
+  };
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-proj-open]').forEach((el) =>
+    el.addEventListener('click', () => open(Number(el.getAttribute('data-proj-open')))),
+  );
+  modal.querySelectorAll('[data-detail-close]').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
   });
 }

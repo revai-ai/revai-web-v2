@@ -1,5 +1,9 @@
 import { L, get } from '../i18n/i18n.js';
+import { ROUTES, BOOKING_URL } from '../routes.js';
 import { icons, serviceIcons } from './icons.js';
+
+// Each service card links to its dedicated page (order matches services.items).
+const SERVICE_ROUTES = ['voice', 'automation', 'webDev', 'aiapp'];
 
 function cards() {
   return get('services.items')
@@ -24,7 +28,7 @@ function cards() {
               <h3 class="service-title" data-i18n="services.items.${i}.title">${s.title}</h3>
               <p class="service-desc" data-i18n="services.items.${i}.desc">${s.desc}</p>
               <div class="service-benefits">${benefits}</div>
-              <a class="link-arrow service-link" href="#book-consultation">
+              <a class="link-arrow service-link" href="${ROUTES[SERVICE_ROUTES[i]]}">
                 ${L('services.link')}${icons.arrowUR}
               </a>
             </div>
@@ -46,7 +50,7 @@ export function renderServices() {
       </div>
       <div class="services-grid">${cards()}</div>
       <div class="services-cta reveal">
-        <a class="btn btn-accent" href="#book-consultation">
+        <a class="btn btn-accent" href="${BOOKING_URL}" target="_blank" rel="noopener">
           ${L('services.cta')}<span class="nest">${icons.arrowUR}</span>
         </a>
       </div>

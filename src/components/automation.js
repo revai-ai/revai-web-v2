@@ -8,7 +8,7 @@ const connectIcons = [icons.plug, icons.automation, icons.shield];
 
 export function renderAutomation() {
   return `
-  ${svcHero('automation', { visual: automationVisual(), cta1Href: '#book-consultation', cta2Href: '/cenik', chipsKey: 'services.items.1.benefits' })}
+  ${svcHero('automation', { visual: automationVisual(), cta2Href: '/cenik', chipsKey: 'services.items.1.benefits' })}
 
   <section class="section" id="auto-automate">
     <div class="container-wide">

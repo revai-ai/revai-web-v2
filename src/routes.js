@@ -16,6 +16,11 @@ export const ROUTES = {
   gdpr: '/gdpr',
 };
 
+// External Google Calendar appointment scheduling link. Every "book a consultation"
+// CTA across the site points here (opens in a new tab).
+export const BOOKING_URL =
+  'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2Ww4WX_QINQ4aCQR3nYAjtMZ-h0ETyNwIx7Gy4njpNeFTBJSYFd1rYGRdUFkVR8RjDg6uAQ6FI?gv=true';
+
 // pathname (trailing-slash tolerant) → route key
 const BY_PATH = Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [v, k]));
 

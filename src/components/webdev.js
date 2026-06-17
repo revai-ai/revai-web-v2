@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 // Icon sets per section (icons.js SVGs carry no intrinsic size — CSS sizes them).
@@ -86,10 +87,10 @@ function tierCards() {
         ? `<span class="tier-badge" data-i18n="webDev.tiers.items.${i}.badge">${t.badge}</span>`
         : '';
       const cta = t.featured
-        ? `<a class="btn btn-accent tier-cta" href="#book-consultation">
+        ? `<a class="btn btn-accent tier-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">
              ${L('webDev.tiers.cta')}<span class="nest">${icons.arrowUR}</span>
            </a>`
-        : `<a class="btn btn-ghost tier-cta" href="#book-consultation">
+        : `<a class="btn btn-ghost tier-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">
              ${L('webDev.tiers.cta')}<span style="display:grid;place-items:center;width:18px;height:18px;color:var(--accent-deep)">${icons.arrowR}</span>
            </a>`;
       return `
@@ -114,7 +115,7 @@ export function renderWebDev() {
         <h1 class="display-xl" data-i18n-html="webDev.hero.heading">${get('webDev.hero.heading')}</h1>
         <p class="lede svc-hero-sub" data-i18n="webDev.hero.body">${get('webDev.hero.body')}</p>
         <div class="svc-hero-ctas">
-          <a class="btn btn-primary" href="#book-consultation">
+          <a class="btn btn-primary" href="${BOOKING_URL}" target="_blank" rel="noopener">
             ${L('webDev.hero.cta1')}<span class="nest">${icons.arrowUR}</span>
           </a>
           <a class="btn btn-ghost" href="/cenik">

@@ -25,7 +25,7 @@ function prototypeSection() {
 
 export function renderAiapp() {
   return `
-  ${svcHero('aiapp', { visual: aiappVisual(), cta1Href: '#book-consultation', cta2Href: '/cenik', chipsKey: 'services.items.3.benefits' })}
+  ${svcHero('aiapp', { visual: aiappVisual(), cta2Href: '/cenik', chipsKey: 'services.items.3.benefits' })}
 
   <section class="section" id="aiapp-build">
     <div class="container-wide">
@@ -54,7 +54,7 @@ export function renderAiapp() {
     <div class="container-wide">
       ${sectionHead('aiapp.process.eyebrow', 'aiapp.process.heading', true)}
       ${processSteps('aiapp.process.steps')}
-      ${ctaBox('aiapp.process.boxHeading', 'aiapp.process.boxBody', 'aiapp.process.boxCta', '#book-consultation')}
+      ${ctaBox('aiapp.process.boxHeading', 'aiapp.process.boxBody', 'aiapp.process.boxCta')}
     </div>
   </section>`;
 }

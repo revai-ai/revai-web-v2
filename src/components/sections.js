@@ -3,6 +3,7 @@
 // .card, .btn, .chip, .reveal). Page components compose these with their own copy.
 
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 export function sectionHead(ebKey, hdKey, center = false) {
@@ -14,7 +15,7 @@ export function sectionHead(ebKey, hdKey, center = false) {
 }
 
 /** Service hero: copy column + decorative visual column. */
-export function svcHero(ns, { visual = '', cta1Href = '#book-consultation', cta2Href = '/cenik', chipsKey } = {}) {
+export function svcHero(ns, { visual = '', cta1Href = BOOKING_URL, cta2Href = '/cenik', chipsKey } = {}) {
   const h = `${ns}.hero`;
   const chips = chipsKey
     ? `<div class="svc-hero-chips">${get(chipsKey)
@@ -33,7 +34,7 @@ export function svcHero(ns, { visual = '', cta1Href = '#book-consultation', cta2
         <h1 class="display-xl" data-i18n-html="${h}.heading">${get(`${h}.heading`)}</h1>
         <p class="lede svc-hero-sub" data-i18n="${h}.body">${get(`${h}.body`)}</p>
         <div class="svc-hero-ctas">
-          <a class="btn btn-primary" href="${cta1Href}">
+          <a class="btn btn-primary" href="${cta1Href}" target="_blank" rel="noopener">
             ${L(`${h}.cta1`)}<span class="nest">${icons.arrowUR}</span>
           </a>
           <a class="btn btn-ghost" href="${cta2Href}">
@@ -144,14 +145,14 @@ export function outcomeList(ns) {
 }
 
 /** Highlighted CTA banner (heading + body + accent button). */
-export function ctaBox(headingKey, bodyKey, ctaKey, href = '#book-consultation') {
+export function ctaBox(headingKey, bodyKey, ctaKey, href = BOOKING_URL) {
   return `
   <div class="cta-box reveal">
     <div class="cta-box-text">
       <h3 class="cta-box-heading" data-i18n="${headingKey}">${get(headingKey)}</h3>
       <p class="cta-box-body" data-i18n="${bodyKey}">${get(bodyKey)}</p>
     </div>
-    <a class="btn btn-accent cta-box-btn" href="${href}">
+    <a class="btn btn-accent cta-box-btn" href="${href}" target="_blank" rel="noopener">
       ${L(ctaKey)}<span class="nest">${icons.arrowUR}</span>
     </a>
   </div>`;

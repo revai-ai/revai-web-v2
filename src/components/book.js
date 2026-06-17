@@ -1,4 +1,5 @@
 import { L, get } from '../i18n/i18n.js';
+import { BOOKING_URL } from '../routes.js';
 import { icons } from './icons.js';
 
 function checklist() {
@@ -59,7 +60,7 @@ export function renderBook() {
             <span class="eyebrow book-eyebrow" data-i18n="book.eyebrow">${get('book.eyebrow')}</span>
             <h2 class="display-lg" data-i18n-html="book.heading">${get('book.heading')}</h2>
             <p class="book-body" data-i18n="book.body">${get('book.body')}</p>
-            <a class="btn btn-on-dark btn-primary book-cta" href="#book-consultation">
+            <a class="btn btn-on-dark btn-primary book-cta" href="${BOOKING_URL}" target="_blank" rel="noopener">
               ${L('book.cta')}<span class="nest">${icons.arrowUR}</span>
             </a>
             <div class="book-checklist">${checklist()}</div>
