@@ -23,6 +23,7 @@ import { renderContact, initContact } from './components/contact.js';
 import { renderGdpr } from './components/gdpr.js';
 import { initReveal } from './motion/reveal.js';
 import { initStory } from './motion/story.js';
+import { initParticles } from './motion/particles.js';
 
 const app = document.getElementById('app');
 const route = currentRoute();
@@ -81,20 +82,14 @@ initFaq();
 // Motion (shared)
 initReveal();
 
-// Homepage-only motion + hero video; sub-pages run their own init hook.
+// Homepage-only motion + hero particle field; sub-pages run their own init hook.
 if (route === 'home') {
   initStory();
 
-  const heroVideo = document.querySelector('.hero-video');
-  if (heroVideo) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.pause();
-    } else {
-      heroVideo.muted = true;
-      heroVideo.play?.().catch(() => {});
-    }
-  }
+  // EXPERIMENT: soft particle / data-field hero background. The controller owns
+  // its own rAF, reduced-motion handling and off-screen pausing — fire and forget.
+  const heroCanvas = document.querySelector('.hero-particles');
+  if (heroCanvas) initParticles(heroCanvas);
 } else {
   PAGES[route].init?.();
 }

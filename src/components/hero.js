@@ -16,14 +16,12 @@ function stats() {
 export function renderHero() {
   return `
   <header class="hero" id="top">
-    <div class="container hero-inner">
-      <div class="hero-media reveal" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/story/revai_poster.jpg">
-          <source src="/story/revai-HD.mp4" type="video/mp4" />
-        </video>
-      </div>
+    <!-- EXPERIMENT: soft particle / data-field background (replaces the wordmark
+         video for this branch). Both layers sit behind .hero-inner (z-index 2). -->
+    <div class="hero-haze" aria-hidden="true"></div>
+    <canvas class="hero-particles" aria-hidden="true"></canvas>
 
+    <div class="container hero-inner">
       <div class="hero-copy reveal d1">
         <h1 class="display-xl" data-i18n-html="hero.headline">${get('hero.headline')}</h1>
 
