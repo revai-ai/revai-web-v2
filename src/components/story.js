@@ -9,7 +9,7 @@ function panels() {
         <div class="sp-num">${s.num}</div>
         <span class="sp-tag" data-i18n="story.scenes.${i}.tag">${s.tag}</span>
         <h3 class="sp-title" data-i18n-html="story.scenes.${i}.title">${s.title}</h3>
-        <p class="sp-body" data-i18n="story.scenes.${i}.body">${s.body}</p>
+        ${s.body ? `<p class="sp-body" data-i18n="story.scenes.${i}.body">${s.body}</p>` : ''}
         ${
           s.cta
             ? `<a class="btn btn-primary btn-sm sp-cta" href="#book-consultation">
@@ -41,7 +41,7 @@ function fallback() {
         <div class="card-inner" style="padding:1.8rem 2rem">
           <span class="sp-tag" style="color:var(--accent-deep)"><b style="color:var(--violet-300)">${s.num}</b> &nbsp;<span data-i18n="story.scenes.${i}.tag">${s.tag}</span></span>
           <h3 class="display-md" style="margin-top:.6rem" data-i18n-html="story.scenes.${i}.title">${s.title}</h3>
-          <p class="lede" style="margin-top:.8rem" data-i18n="story.scenes.${i}.body">${s.body}</p>
+          ${s.body ? `<p class="lede" style="margin-top:.8rem" data-i18n="story.scenes.${i}.body">${s.body}</p>` : ''}
         </div>
       </article>`,
     )
