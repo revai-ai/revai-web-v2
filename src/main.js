@@ -12,7 +12,7 @@ import { renderFaq, initFaq } from './components/faq.js';
 import { renderBook } from './components/book.js';
 import { renderFooter } from './components/footer.js';
 import { renderWebDev } from './components/webdev.js';
-import { renderVoice } from './components/voice.js';
+import { renderVoice, initVoice } from './components/voice.js';
 import { renderAutomation } from './components/automation.js';
 import { renderAiapp } from './components/aiapp.js';
 import { renderPricing } from './components/pricing.js';
@@ -31,7 +31,7 @@ const route = currentRoute();
 // Per-route page config: body renderer, whether to append the shared Book section,
 // and an optional post-mount init hook.
 const PAGES = {
-  voice: { body: renderVoice, book: true },
+  voice: { body: renderVoice, book: true, init: initVoice },
   automation: { body: renderAutomation, book: true },
   aiapp: { body: renderAiapp, book: true },
   webDev: { body: renderWebDev, book: true },

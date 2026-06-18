@@ -56,6 +56,10 @@ export const pages = {
         body: 'Zavolejte si s naším AI hlasovým asistentem — stačí stisknout tlačítko níže.',
         tip: 'Tip: Hovory probíhají přes webový prohlížeč. Ujistěte se, že máte povolený přístup k mikrofonu.',
         cta: 'Vyzkoušet asistenta',
+        connecting: 'Připojování…',
+        end: 'Ukončit hovor',
+        live: 'Hovor probíhá',
+        unavailable: 'Hlasový asistent není momentálně dostupný.',
       },
       cases: {
         eyebrow: 'Případy využití',
@@ -538,6 +542,10 @@ export const pages = {
         body: 'Have a call with our AI voice assistant — just press the button below.',
         tip: 'Tip: Calls run through your web browser. Make sure microphone access is enabled.',
         cta: 'Try the assistant',
+        connecting: 'Connecting…',
+        end: 'End call',
+        live: 'Call in progress',
+        unavailable: 'The voice assistant is currently unavailable.',
       },
       cases: {
         eyebrow: 'Use cases',

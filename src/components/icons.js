@@ -44,6 +44,7 @@ export const icons = {
 
   mail: `<svg viewBox="0 0 24 24" ${stroke}><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" ${stroke}><path d="M5 4h3l1.5 5-2 1.5a11 11 0 0 0 5 5l1.5-2 5 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>`,
+  phoneOff: `<svg viewBox="0 0 24 24" ${stroke}><path d="M11 5.5 12.5 9l-2 1.5a11 11 0 0 0 3 3L15 11.5l5 1.5v3a2 2 0 0 1-2.2 2 16 16 0 0 1-6.2-2M7.5 4.5 6 4H5a2 2 0 0 0-2 2.2 16 16 0 0 0 2.3 7M3 3l18 18"/></svg>`,
   clock: `<svg viewBox="0 0 24 24" ${stroke}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
 };
 
