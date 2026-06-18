@@ -312,6 +312,17 @@
   transform: scale(0.86) translateZ(0);
   backface-visibility: hidden;
 }
+/* iOS frame-sequence surface — mirrors the video's box/transform so the canvas-drawn
+   frames sit identically. Hidden until the controller activates it on iOS. (object-fit
+   has no effect on <canvas>; the controller replicates `contain` in its draw math.) */
+.story-canvas {
+  display: none;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  transform: scale(0.86) translateZ(0);
+  backface-visibility: hidden;
+}
 /* edge mask blends the video into the white page — stronger fades on every side
    plus a radial that catches the corners, so the (slightly grey) video frame
    dissolves fully into white with no visible rectangle or seam. */
