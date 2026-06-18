@@ -436,8 +436,8 @@ export const pages = {
       hero: { eyebrow: 'Kontakt', heading: 'Kontaktujte nás', sub: 'Jsme tu pro vás — odpovíme do 24 hodin', cta: 'Napište nám' },
       teamHeading: 'Náš tým',
       team: [
-        { name: 'Jan Rehberger', role: 'Technical support & AI Automation', phone: '+420 608 024 655', phoneHref: '+420608024655', email: 'j.rehberger@automatizace-ai.cz' },
-        { name: 'Dominik Valter', role: 'Sales Representative & AI Automation', phone: '+420 776 433 955', phoneHref: '+420776433955', email: 'd.valter@automatizace-ai.cz' },
+        { name: 'Jan Rehberger', role: 'Co-founder', phone: '+420 608 024 655', phoneHref: '+420608024655', email: 'j.rehberger@automatizace-ai.cz' },
+        { name: 'Dominik Valter', role: 'Co-founder', phone: '+420 776 433 955', phoneHref: '+420776433955', email: 'd.valter@automatizace-ai.cz' },
       ],
       infoHeading: 'Kontaktní informace',
       infoIntro: 'Rádi si s vámi sjednáme nezávaznou schůzku a pomůžeme vám najít ideální řešení pro vaše podnikání.',
@@ -462,7 +462,7 @@ export const pages = {
         submit: 'Odeslat zprávu', submitting: 'Odesílání...',
         success: 'Zpráva byla úspěšně odeslána! Ozveme se vám co nejdříve.',
         error: 'Nepodařilo se odeslat zprávu. Zkuste to prosím znovu nebo nás kontaktujte přímo.',
-        gdpr: 'Odesláním formuláře souhlasíte se <strong>zpracováním osobních údajů</strong>',
+        gdpr: 'Odesláním formuláře souhlasíte se <a href="/gdpr"><strong>zpracováním osobních údajů</strong></a>',
       },
     },
 
@@ -922,8 +922,8 @@ export const pages = {
       hero: { eyebrow: 'Contact', heading: 'Contact Us', sub: 'We are here for you — we respond within 24 hours', cta: 'Write to us' },
       teamHeading: 'Our team',
       team: [
-        { name: 'Jan Rehberger', role: 'Technical support & AI Automation', phone: '+420 608 024 655', phoneHref: '+420608024655', email: 'j.rehberger@automatizace-ai.cz' },
-        { name: 'Dominik Valter', role: 'Sales Representative & AI Automation', phone: '+420 776 433 955', phoneHref: '+420776433955', email: 'd.valter@automatizace-ai.cz' },
+        { name: 'Jan Rehberger', role: 'Co-founder', phone: '+420 608 024 655', phoneHref: '+420608024655', email: 'j.rehberger@automatizace-ai.cz' },
+        { name: 'Dominik Valter', role: 'Co-founder', phone: '+420 776 433 955', phoneHref: '+420776433955', email: 'd.valter@automatizace-ai.cz' },
       ],
       infoHeading: 'Contact information',
       infoIntro: 'We will be happy to arrange a non-binding meeting with you and help you find the ideal solution for your business.',
@@ -948,7 +948,7 @@ export const pages = {
         submit: 'Send message', submitting: 'Sending...',
         success: 'Message sent successfully! We will get back to you as soon as possible.',
         error: 'Failed to send message. Please try again or contact us directly.',
-        gdpr: 'By submitting the form, you agree to <strong>personal data processing</strong>',
+        gdpr: 'By submitting the form, you agree to <a href="/gdpr"><strong>the processing of personal data</strong></a>',
       },
     },
 
