@@ -76,6 +76,9 @@
      below the heading (smaller entry gap) and reads as a tidy blob-above-card stack
      rather than floating in the middle of the tall viewport. */
   .story-video { object-position: 50% 23%; transform: scale(1.06) translateZ(0); }
+  /* canvas mirrors the video zoom on phones; the vertical anchor (object-position) is
+     applied by the controller's draw math, keyed off this same 760px breakpoint */
+  .story-canvas { transform: scale(1.06) translateZ(0); }
   .story-panel {
     left: 50%; top: auto; bottom: 13%;
     transform: translate(-50%, var(--py, 30px));

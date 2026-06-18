@@ -65,6 +65,11 @@ export function renderStory() {
         <video class="story-video" id="storyVideo" muted playsinline preload="auto" poster="/story/chaos_poster.jpg" aria-hidden="true">
           <source src="/story/chaos_web.mp4" type="video/mp4" />
         </video>
+        <!-- iOS-only scrub surface: WebKit won't repaint a paused, programmatically
+             seeked <video>, so on iPhone/iPad the controller hides the video and draws
+             a pre-extracted frame sequence here instead. Hidden (and never touched) on
+             every other engine, which keeps the video-scrub path. -->
+        <canvas class="story-canvas" id="storyCanvas" aria-hidden="true"></canvas>
         <div class="story-mask"></div>
         <div class="story-panels">${panels()}</div>
         <div class="story-progress">${dots()}</div>
