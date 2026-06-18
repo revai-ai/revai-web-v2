@@ -85,6 +85,7 @@ function form() {
           <span data-i18n="contact.form.message">${f.message}</span>
           <textarea name="message" rows="4" required placeholder="${f.messagePh}" data-i18n-placeholder="contact.form.messagePh"></textarea>
         </label>
+        <input class="hp-field" type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
       </div>
       <button class="btn btn-primary form-submit" type="submit">
         <span class="form-submit-label" data-i18n="contact.form.submit">${f.submit}</span><span class="nest">${icons.send}</span>
@@ -148,7 +149,8 @@ export function initContact() {
   if (!formEl) return;
   const status = formEl.querySelector('[data-form-status]');
   const label = formEl.querySelector('.form-submit-label');
-  formEl.addEventListener('submit', (e) => {
+  const submitBtn = formEl.querySelector('.form-submit');
+  formEl.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!formEl.checkValidity()) {
       formEl.reportValidity();
@@ -156,12 +158,37 @@ export function initContact() {
     }
     const original = label?.textContent;
     if (label) label.textContent = get('contact.form.submitting');
-    // No backend is wired; acknowledge the submission client-side.
-    status.textContent = get('contact.form.success');
-    status.className = 'form-status is-ok';
-    formEl.reset();
-    setTimeout(() => {
+    if (submitBtn) submitBtn.disabled = true;
+    status.textContent = '';
+    status.className = 'form-status';
+
+    const fd = new FormData(formEl);
+    const payload = {
+      name: fd.get('name') || '',
+      email: fd.get('email') || '',
+      phone: fd.get('phone') || '',
+      company: fd.get('company') || '',
+      service: fd.get('service') || '',
+      message: fd.get('message') || '',
+      _honeypot: fd.get('_honeypot') || '',
+    };
+
+    try {
+      const response = await fetch('/.netlify/functions/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error('Email sending failed');
+      status.textContent = get('contact.form.success');
+      status.className = 'form-status is-ok';
+      formEl.reset();
+    } catch {
+      status.textContent = get('contact.form.error');
+      status.className = 'form-status is-error';
+    } finally {
       if (label) label.textContent = original || get('contact.form.submit');
-    }, 600);
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
